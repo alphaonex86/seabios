@@ -22,6 +22,7 @@
 
 #ifndef __ASSEMBLY__
 
+#include "config.h" // CONFIG_NEWBIOS_CPU_386
 #include "types.h" // u32
 
 static inline void irq_disable(void)
@@ -63,7 +64,8 @@ static inline void hlt(void)
 
 static inline void wbinvd(void)
 {
-    asm volatile("wbinvd": : :"memory");
+    if (!CONFIG_NEWBIOS_CPU_386)
+        asm volatile("wbinvd": : :"memory");
 }
 
 #define CPUID_TSC (1 << 4)

@@ -153,6 +153,13 @@ config NEWBIOS_NBMON
     bool "NBMON: monitor on COM1 (memory, I/O, payload calls), 2 s window in each POST"
     default n
 
+config NEWBIOS_CPU_386
+    bool "Runs on a 386"
+    default n
+    help
+        No 486 instruction (BSWAP, WBINVD): the ROM also runs on a 386,
+        whose caches, if any, are not flushed.
+
 choice
     prompt "Board"
     default NEWBIOS_BOARD_MB8433

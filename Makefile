@@ -58,10 +58,13 @@ EXTRAVERSION=
 
 CPPFLAGS = -P -MD -MT $@
 
+-include $(KCONFIG_CONFIG)
+CPU_ARCH := $(if $(CONFIG_NEWBIOS_CPU_386),i386,i486)
+
 COMMONCFLAGS := -I$(OUT) -Isrc -Os -MD -g \
     -Wall -Wno-strict-aliasing -Wold-style-definition \
     $(call cc-option,$(CC),-Wtype-limits,) \
-    -m32 -march=i486 -mtune=i486 -mregparm=3 -mpreferred-stack-boundary=2 \
+    -m32 -march=$(CPU_ARCH) -mtune=$(CPU_ARCH) -mregparm=3 -mpreferred-stack-boundary=2 \
     -minline-all-stringops -fomit-frame-pointer \
     -freg-struct-return -ffreestanding -fno-delete-null-pointer-checks \
     -ffunction-sections -fdata-sections -fno-common -fno-merge-constants
@@ -93,7 +96,6 @@ MAKEFLAGS += --no-print-directory
 endif
 
 # Default targets
--include $(KCONFIG_CONFIG)
 
 target-y :=
 target-$(CONFIG_QEMU) += $(OUT)bios.bin
@@ -148,7 +150,7 @@ $(OUT)%.lds: %.lds.S
 
 ################ Main BIOS build rules
 
-$(OUT)asm-offsets.s: $(OUT)autoconf.h
+$(OUT)src/asm-offsets.s: $(OUT)autoconf.h
 
 $(OUT)asm-offsets.h: $(OUT)src/asm-offsets.s
 	@echo "  Generating offset file $@"
